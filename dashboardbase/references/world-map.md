@@ -1,0 +1,858 @@
+# WorldMap widget
+
+> **Load this file when:** building a world map / pins on a map / where offices, customers, servers or orders are / locations or countries around the world.
+
+## Purpose
+
+Render places as pins on a dotted world map — offices, data centres, customers, live orders — each with a name and a line of detail in its tooltip. Pins take the card's ink; colour one to call it out (a region down, the office with the most free desks) and set `pulse` to make it breathe. Tooltips take turns on their own, one pin at a time, so a wall screen tells the story without anyone hovering.
+
+In a setup file, this widget's `type` is `map` (see `references/setup-files.md`).
+
+## Resolved JSON schema
+
+The `data` field of the response envelope must match this schema (all `$ref`s are inlined here, so this is the complete contract). A standalone copy is bundled at `assets/schemas/world-map.json` for use with a JSON Schema validator:
+
+```json
+{
+  "required": [
+    "pins"
+  ],
+  "type": "object",
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "nullable": true
+        },
+        "subtitle": {
+          "type": "string",
+          "nullable": true
+        },
+        "align": {
+          "enum": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "type": "string",
+          "nullable": true
+        },
+        "badge": {
+          "required": [
+            "text"
+          ],
+          "type": "object",
+          "properties": {
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "icon": {
+              "enum": [
+                "ArrowUp",
+                "ArrowDown",
+                "Star"
+              ],
+              "type": "string",
+              "nullable": true
+            },
+            "color": {
+              "enum": [
+                "Success",
+                "Warning",
+                "Danger",
+                "Blue",
+                "Green",
+                "Red",
+                "Yellow",
+                "Orange",
+                "Light",
+                "Dark",
+                "Gray",
+                "Gray1",
+                "Gray3",
+                "Gray4"
+              ],
+              "type": "string",
+              "nullable": true
+            },
+            "fill": {
+              "enum": [
+                "Solid",
+                "Clear",
+                "Outline",
+                "Dot"
+              ],
+              "type": "string",
+              "nullable": true
+            }
+          },
+          "additionalProperties": false,
+          "nullable": true
+        },
+        "color": {
+          "enum": [
+            "Success",
+            "Warning",
+            "Danger",
+            "Blue",
+            "Green",
+            "Red",
+            "Yellow",
+            "Orange",
+            "Light",
+            "Dark",
+            "Gray",
+            "Gray1",
+            "Gray3",
+            "Gray4"
+          ],
+          "type": "string",
+          "nullable": true
+        },
+        "size": {
+          "enum": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "type": "string",
+          "nullable": true
+        },
+        "unit": {
+          "maxLength": 24,
+          "type": "string",
+          "nullable": true
+        },
+        "label": {
+          "maxLength": 40,
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false,
+      "nullable": true
+    },
+    "pins": {
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "required": [
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "lat": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "lng": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "subtitle": {
+            "maxLength": 60,
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "pulse": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "country": {
+            "maxLength": 60,
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-placeholder": true
+    },
+    "headers": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "align": {
+            "enum": [
+              "Left",
+              "Center",
+              "Right"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "badge": {
+            "required": [
+              "text"
+            ],
+            "type": "object",
+            "properties": {
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "icon": {
+                "enum": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Star"
+                ],
+                "type": "string",
+                "nullable": true
+              },
+              "color": {
+                "enum": [
+                  "Success",
+                  "Warning",
+                  "Danger",
+                  "Blue",
+                  "Green",
+                  "Red",
+                  "Yellow",
+                  "Orange",
+                  "Light",
+                  "Dark",
+                  "Gray",
+                  "Gray1",
+                  "Gray3",
+                  "Gray4"
+                ],
+                "type": "string",
+                "nullable": true
+              },
+              "fill": {
+                "enum": [
+                  "Solid",
+                  "Clear",
+                  "Outline",
+                  "Dot"
+                ],
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false,
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "size": {
+            "enum": [
+              "S",
+              "M",
+              "L",
+              "XL"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "unit": {
+            "maxLength": 24,
+            "type": "string",
+            "nullable": true
+          },
+          "label": {
+            "maxLength": 40,
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true
+    },
+    "autoplay": {
+      "title": "Cycle tooltips",
+      "type": "boolean",
+      "default": true,
+      "nullable": true
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+## Example response
+
+```json
+{
+  "title": "Desks free today",
+  "actions": [
+    {
+      "title": "Book a desk",
+      "type": "link",
+      "url": "https://example.com/desks"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "64",
+      "subtitle": "Desks free across 8 offices"
+    },
+    "pins": [
+      {
+        "label": "Lisbon",
+        "lat": 38.72,
+        "lng": -9.14,
+        "subtitle": "18 desks free today",
+        "color": "Orange",
+        "pulse": true
+      },
+      {
+        "label": "New York",
+        "lat": 40.71,
+        "lng": -74.01,
+        "subtitle": "6 desks free today"
+      },
+      {
+        "label": "Mexico City",
+        "lat": 19.43,
+        "lng": -99.13,
+        "subtitle": "9 desks free today"
+      },
+      {
+        "label": "Bogotá",
+        "lat": 4.71,
+        "lng": -74.07,
+        "subtitle": "4 desks free today"
+      },
+      {
+        "label": "Berlin",
+        "lat": 52.52,
+        "lng": 13.4,
+        "subtitle": "12 desks free today"
+      },
+      {
+        "label": "Cape Town",
+        "lat": -33.92,
+        "lng": 18.42,
+        "subtitle": "7 desks free today"
+      },
+      {
+        "label": "Mumbai",
+        "lat": 19.08,
+        "lng": 72.88,
+        "subtitle": "5 desks free today"
+      },
+      {
+        "label": "Tokyo",
+        "lat": 35.68,
+        "lng": 139.69,
+        "subtitle": "3 desks free today"
+      }
+    ]
+  }
+}
+```
+
+## Example request
+
+```bash
+curl -X GET 'https://api.dashboardbase.com/example/world-map'
+```
+
+## Header — headline, subtitle, and colored badge
+
+The `header` block is **optional**, and this widget reads fine without one — several of the bundled examples omit it. Include it when there is a headline worth showing above the widget. Use the three parts together:
+
+- `title` — the headline number or aggregate of the series (e.g. `"1,010"` total).
+- `subtitle` — the plain-text context line. Best use: state the time window (`"Last 7 days"`), and when your endpoint handles `?dateRange=`, echo the selected range here so users can see the filter is applied.
+- `badge` — the colored element: `{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`. Color and icon render **only** on the badge — a trend placed in `subtitle` shows as plain text.
+
+```json
+{
+  "header": {
+    "title": "1,010",
+    "subtitle": "Last 7 days",
+    "badge": { "text": "+8%", "icon": "ArrowUp", "color": "Success" }
+  }
+}
+```
+
+### More than one header — the header strip
+
+`headers` takes an array of the same block, so one endpoint can carry several headline numbers
+above the widget instead of needing a separate KPI widget for each. `header` is merged in **first**,
+so `header` plus `headers` is one list: send only `header`, only `headers`, or both.
+
+The strip lays its blocks out in **equal columns**, and `header` plus `headers` may total at most
+**6** — one per pair of grid columns. A seventh is a validation error, not a silent truncation. On a
+phone the strip wraps to two per row and the widget grows taller to fit, so a six-block strip stays
+readable there too.
+
+```json
+{
+  "header": { "title": "395", "subtitle": "Visitors", "badge": { "text": "+348.9%", "icon": "ArrowUp", "color": "Success" } },
+  "headers": [
+    { "title": "932", "subtitle": "New visitors", "badge": { "text": "+565.7%", "icon": "ArrowUp", "color": "Success" } },
+    { "title": "1m 50s", "subtitle": "Avg. engagement" },
+    { "title": "150K", "subtitle": "Total visitors" }
+  ]
+}
+```
+
+Every block in `headers` needs a `title` — an entry without one renders as an empty column, so it is
+rejected.
+
+## Multiple series
+
+Send one pin per place. Place it by `country` — an ISO code (`PT`, `PRT`) or its English name (`Portugal`) — or by `lat`/`lng` in decimal degrees for a city or a site:
+
+```json
+{
+  "pins": [
+    { "label": "Lisbon", "lat": 38.72, "lng": -9.14, "subtitle": "18 desks free today", "color": "Orange", "pulse": true },
+    { "label": "Germany", "country": "DE", "subtitle": "480 signups" },
+    { "label": "Japan", "country": "Japan", "subtitle": "260 signups" }
+  ]
+}
+```
+
+A `country` pin sits inside that country, near its middle; `lat`/`lng` win when both are sent. `lat` runs from -90 (south) to 90 (north) and `lng` from -180 (west) to 180 (east). The map shows 83°N to 56°S, so a pin in Antarctica or the high Arctic sits on the edge. `subtitle` is the tooltip's second line — the number that place is pinned for. `autoplay: false` keeps tooltips to hover only.
+
+
+
+## Variations
+
+Other shapes and styling for this widget — pick the one closest to your data:
+
+### Cloud regions and their health
+
+Where a service runs, with the one region in trouble coloured and pulsing so it reads from across the room.
+
+```json
+{
+  "title": "Regions",
+  "actions": [
+    {
+      "title": "Open status page",
+      "type": "link",
+      "url": "https://example.com/status"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "7 of 8",
+      "subtitle": "Regions healthy"
+    },
+    "pins": [
+      {
+        "label": "us-east-1 · Virginia",
+        "lat": 38.95,
+        "lng": -77.45,
+        "subtitle": "Healthy · 42 ms"
+      },
+      {
+        "label": "us-west-2 · Oregon",
+        "lat": 45.6,
+        "lng": -121.18,
+        "subtitle": "Healthy · 51 ms"
+      },
+      {
+        "label": "sa-east-1 · São Paulo",
+        "lat": -23.55,
+        "lng": -46.63,
+        "subtitle": "Healthy · 88 ms"
+      },
+      {
+        "label": "eu-west-1 · Dublin",
+        "lat": 53.35,
+        "lng": -6.26,
+        "subtitle": "Healthy · 38 ms"
+      },
+      {
+        "label": "eu-central-1 · Frankfurt",
+        "lat": 50.11,
+        "lng": 8.68,
+        "subtitle": "Degraded · 380 ms",
+        "color": "Warning",
+        "pulse": true
+      },
+      {
+        "label": "ap-south-1 · Mumbai",
+        "lat": 19.08,
+        "lng": 72.88,
+        "subtitle": "Healthy · 64 ms"
+      },
+      {
+        "label": "ap-southeast-1 · Singapore",
+        "lat": 1.35,
+        "lng": 103.82,
+        "subtitle": "Healthy · 57 ms"
+      },
+      {
+        "label": "ap-northeast-1 · Tokyo",
+        "lat": 35.68,
+        "lng": 139.69,
+        "subtitle": "Healthy · 49 ms"
+      }
+    ]
+  }
+}
+```
+
+### Orders by city in the last hour
+
+Where orders are coming from right now, with the city of the newest order pulsing.
+
+```json
+{
+  "title": "Orders, last hour",
+  "actions": [
+    {
+      "title": "Open orders",
+      "type": "link",
+      "url": "https://example.com/orders"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "312",
+      "subtitle": "Orders in the last hour"
+    },
+    "pins": [
+      {
+        "label": "London",
+        "lat": 51.51,
+        "lng": -0.13,
+        "subtitle": "64 orders"
+      },
+      {
+        "label": "New York",
+        "lat": 40.71,
+        "lng": -74.01,
+        "subtitle": "58 orders"
+      },
+      {
+        "label": "Toronto",
+        "lat": 43.65,
+        "lng": -79.38,
+        "subtitle": "31 orders"
+      },
+      {
+        "label": "Sydney",
+        "lat": -33.87,
+        "lng": 151.21,
+        "subtitle": "42 orders · newest 1 min ago",
+        "color": "Success",
+        "pulse": true
+      },
+      {
+        "label": "Berlin",
+        "lat": 52.52,
+        "lng": 13.4,
+        "subtitle": "37 orders"
+      },
+      {
+        "label": "Paris",
+        "lat": 48.86,
+        "lng": 2.35,
+        "subtitle": "33 orders"
+      },
+      {
+        "label": "São Paulo",
+        "lat": -23.55,
+        "lng": -46.63,
+        "subtitle": "26 orders"
+      },
+      {
+        "label": "Singapore",
+        "lat": 1.35,
+        "lng": 103.82,
+        "subtitle": "21 orders"
+      }
+    ]
+  }
+}
+```
+
+### Signups by country
+
+A number per country, placed by its ISO code — no coordinates to look up.
+
+```json
+{
+  "title": "Signups by country",
+  "actions": [
+    {
+      "title": "Open signups",
+      "type": "link",
+      "url": "https://example.com/signups"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "4,000",
+      "subtitle": "Signups this month"
+    },
+    "pins": [
+      {
+        "label": "United States",
+        "subtitle": "1,240 signups",
+        "color": "Blue",
+        "pulse": true,
+        "country": "US"
+      },
+      {
+        "label": "India",
+        "subtitle": "720 signups",
+        "country": "IN"
+      },
+      {
+        "label": "United Kingdom",
+        "subtitle": "610 signups",
+        "country": "GB"
+      },
+      {
+        "label": "Germany",
+        "subtitle": "480 signups",
+        "country": "DE"
+      },
+      {
+        "label": "Brazil",
+        "subtitle": "390 signups",
+        "country": "BR"
+      },
+      {
+        "label": "Australia",
+        "subtitle": "300 signups",
+        "country": "AU"
+      },
+      {
+        "label": "Japan",
+        "subtitle": "260 signups",
+        "country": "JP"
+      }
+    ]
+  }
+}
+```
+
+### Enterprise accounts, hover only
+
+Customers placed where they are, read on hover rather than cycling — for a board people sit in front of.
+
+```json
+{
+  "title": "Enterprise accounts",
+  "actions": [
+    {
+      "title": "Open accounts",
+      "type": "link",
+      "url": "https://example.com/accounts"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "$642k",
+      "subtitle": "ARR across 9 accounts"
+    },
+    "pins": [
+      {
+        "label": "Acme · San Francisco",
+        "lat": 37.77,
+        "lng": -122.42,
+        "subtitle": "$120k ARR"
+      },
+      {
+        "label": "Globex · Chicago",
+        "lat": 41.88,
+        "lng": -87.63,
+        "subtitle": "$84k ARR"
+      },
+      {
+        "label": "Initech · Austin",
+        "lat": 30.27,
+        "lng": -97.74,
+        "subtitle": "$46k ARR"
+      },
+      {
+        "label": "Umbrella · London",
+        "lat": 51.51,
+        "lng": -0.13,
+        "subtitle": "$98k ARR"
+      },
+      {
+        "label": "Hooli · Amsterdam",
+        "lat": 52.37,
+        "lng": 4.9,
+        "subtitle": "$52k ARR"
+      },
+      {
+        "label": "Stark · Stockholm",
+        "lat": 59.33,
+        "lng": 18.07,
+        "subtitle": "$61k ARR"
+      },
+      {
+        "label": "Wayne · Sydney",
+        "lat": -33.87,
+        "lng": 151.21,
+        "subtitle": "$73k ARR"
+      },
+      {
+        "label": "Soylent · Tokyo",
+        "lat": 35.68,
+        "lng": 139.69,
+        "subtitle": "$58k ARR"
+      },
+      {
+        "label": "Cyberdyne · Seoul",
+        "lat": 37.57,
+        "lng": 126.98,
+        "subtitle": "$50k ARR"
+      }
+    ],
+    "autoplay": false
+  }
+}
+```
+
+### World map on a coloured card
+
+Where a team is, on the brand colour so it reads as the headline card.
+
+```json
+{
+  "title": "Our team",
+  "actions": [
+    {
+      "title": "Open directory",
+      "type": "link",
+      "url": "https://example.com/team"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "24 people",
+      "subtitle": "Across 6 cities"
+    },
+    "pins": [
+      {
+        "label": "Copenhagen",
+        "lat": 55.68,
+        "lng": 12.57,
+        "subtitle": "8 people · HQ",
+        "pulse": true
+      },
+      {
+        "label": "London",
+        "lat": 51.51,
+        "lng": -0.13,
+        "subtitle": "4 people"
+      },
+      {
+        "label": "Lisbon",
+        "lat": 38.72,
+        "lng": -9.14,
+        "subtitle": "3 people"
+      },
+      {
+        "label": "New York",
+        "lat": 40.71,
+        "lng": -74.01,
+        "subtitle": "5 people"
+      },
+      {
+        "label": "Toronto",
+        "lat": 43.65,
+        "lng": -79.38,
+        "subtitle": "2 people"
+      },
+      {
+        "label": "Singapore",
+        "lat": 1.35,
+        "lng": 103.82,
+        "subtitle": "2 people"
+      }
+    ]
+  },
+  "color": "Blue"
+}
+```
+
+## Validation
+
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/world-map.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
+
+## Styling
+
+Styling fields use the enums documented in `SKILL.md`:
+
+- `WidgetDataColor` — color of badges, datasets, values
+- `WidgetDataAlign` — text alignment
+- `WidgetDataSize` — text/icon size
+- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
+- `WidgetDataFill` — badge fill style
+
+All values are case-sensitive (`"Success"`, not `"success"`).
+
+## Common mistakes
+
+- Swapping `lat` and `lng` — Lisbon is `lat: 38.72, lng: -9.14`. A swapped pin lands in the ocean or off the map.
+- Sending a city in `country` — `country` takes a country (`FR`, `France`), not a city. Send a city's `lat`/`lng`.
+- Sending neither `lat`/`lng` nor `country` — a pin needs one or the other to be placed.
+- Pulsing every pin — a pulse is a call-out. Pulse the one or two places the card is about.
+- Using a map for a ranking — if the question is "which city has the most", that is a BarChart with `indexAxis: y`. Pin the places when where they are matters.
+- Sending hundreds of pins — past about 50 they cover the map. Group nearby places into one pin per city or region.
+- Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

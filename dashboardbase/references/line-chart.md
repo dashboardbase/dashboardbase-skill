@@ -1,6 +1,6 @@
 # LineChart widget
 
-> **Load this file when:** building a line chart / time series / trend over time.
+> **Load this file when:** building a line chart / time series / trend over time / stacked or 100% area chart.
 
 ## Purpose
 
@@ -418,6 +418,18 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       },
       "additionalProperties": false,
       "nullable": true
+    },
+    "stacked": {
+      "title": "Stacked area",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
+    },
+    "stackedPercent": {
+      "title": "Show as 100%",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
     }
   },
   "additionalProperties": false
@@ -572,6 +584,36 @@ The canonical example shows a single dataset because colors and multi-series are
   "target": { "value": 50000, "label": "Q3 goal" }
 }
 ```
+
+**Stack the areas** with `stacked: true` when the series are parts of one total in the same unit — visitors by channel, MRR by plan, requests by region. Each series is drawn as a band on top of the one before it, so the top edge is the total: put that total in `header.title`. The tooltip lists every part and the total. Do not stack series that do not add up (rates, averages, mixed units), and send no negative values.
+
+```json
+{
+  "stacked": true,
+  "labels": ["Jul", "Aug", "Sep"],
+  "datasets": [
+    { "label": "Organic", "data": [{"value": 4200}, {"value": 4600}, {"value": 5100}] },
+    { "label": "Paid", "data": [{"value": 2100}, {"value": 2600}, {"value": 2400}] },
+    { "label": "Referral", "data": [{"value": 900}, {"value": 1100}, {"value": 1300}] }
+  ]
+}
+```
+
+**Show the share over time** with `stackedPercent: true` (it stacks on its own; `stacked` can be left out). Each column is scaled to 100%, so the bands show how the mix moves rather than how the total grows — the tooltip gives each part's share and its value. Send the real values, not percentages. A comparison series has no place on a 100% chart.
+
+```json
+{
+  "stackedPercent": true,
+  "labels": ["Q1", "Q2", "Q3"],
+  "datasets": [
+    { "label": "iOS", "data": [{"value": 5200}, {"value": 6100}, {"value": 7400}] },
+    { "label": "Android", "data": [{"value": 4100}, {"value": 4300}, {"value": 4500}] },
+    { "label": "Web", "data": [{"value": 2600}, {"value": 2200}, {"value": 1900}] }
+  ]
+}
+```
+
+In a stacked chart a `style: "Comparison"` series is never added to the stack: send the previous period's **total** and it is drawn as a dashed line against the top edge. `target` is measured against the total too, or against 0–100 on a 100% chart.
 
 
 
@@ -806,6 +848,265 @@ Two series that must never be confused — returning vs new, paid vs organic —
 }
 ```
 
+### Stacked area — a total and its parts
+
+Series that add up to one total in the same unit — visitors by channel, MRR by plan, requests by region. Set `stacked: true` and the top edge reads as the total.
+
+```json
+{
+  "title": "Visitors by channel",
+  "actions": [
+    {
+      "title": "Traffic",
+      "type": "link",
+      "url": "https://example.com/traffic"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "9,840",
+      "subtitle": "Visitors, Nov",
+      "badge": {
+        "text": "+8%",
+        "icon": "ArrowUp",
+        "color": "Success"
+      }
+    },
+    "labels": [
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "datasets": [
+      {
+        "data": [
+          {
+            "value": 3900
+          },
+          {
+            "value": 4100
+          },
+          {
+            "value": 4300
+          },
+          {
+            "value": 4200
+          },
+          {
+            "value": 4600
+          },
+          {
+            "value": 5000
+          },
+          {
+            "value": 5100
+          },
+          {
+            "value": 5400
+          }
+        ],
+        "label": "Organic"
+      },
+      {
+        "data": [
+          {
+            "value": 1800
+          },
+          {
+            "value": 2100
+          },
+          {
+            "value": 2000
+          },
+          {
+            "value": 2300
+          },
+          {
+            "value": 2600
+          },
+          {
+            "value": 2400
+          },
+          {
+            "value": 2700
+          },
+          {
+            "value": 2900
+          }
+        ],
+        "label": "Paid"
+      },
+      {
+        "data": [
+          {
+            "value": 700
+          },
+          {
+            "value": 800
+          },
+          {
+            "value": 900
+          },
+          {
+            "value": 900
+          },
+          {
+            "value": 1100
+          },
+          {
+            "value": 1200
+          },
+          {
+            "value": 1300
+          },
+          {
+            "value": 1540
+          }
+        ],
+        "label": "Referral"
+      }
+    ],
+    "smooth": true,
+    "grid": false,
+    "stacked": true
+  }
+}
+```
+
+### Share of the total over time (100%)
+
+How the mix moves when the total does not matter — platform share of sessions, plan mix of revenue. Set `stackedPercent: true` and send the real values; each column is scaled to 100%.
+
+```json
+{
+  "title": "Sessions by platform",
+  "actions": [
+    {
+      "title": "Analytics",
+      "type": "link",
+      "url": "https://example.com/analytics"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "52%",
+      "subtitle": "iOS share, Nov",
+      "badge": {
+        "text": "+1.3 pts",
+        "icon": "ArrowUp",
+        "color": "Success"
+      }
+    },
+    "labels": [
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "datasets": [
+      {
+        "data": [
+          {
+            "value": 5200
+          },
+          {
+            "value": 5600
+          },
+          {
+            "value": 5900
+          },
+          {
+            "value": 6400
+          },
+          {
+            "value": 6800
+          },
+          {
+            "value": 7100
+          },
+          {
+            "value": 7500
+          },
+          {
+            "value": 7900
+          }
+        ],
+        "label": "iOS"
+      },
+      {
+        "data": [
+          {
+            "value": 4100
+          },
+          {
+            "value": 4200
+          },
+          {
+            "value": 4300
+          },
+          {
+            "value": 4300
+          },
+          {
+            "value": 4400
+          },
+          {
+            "value": 4500
+          },
+          {
+            "value": 4500
+          },
+          {
+            "value": 4600
+          }
+        ],
+        "label": "Android"
+      },
+      {
+        "data": [
+          {
+            "value": 3400
+          },
+          {
+            "value": 3200
+          },
+          {
+            "value": 3100
+          },
+          {
+            "value": 2900
+          },
+          {
+            "value": 2800
+          },
+          {
+            "value": 2700
+          },
+          {
+            "value": 2700
+          },
+          {
+            "value": 2600
+          }
+        ],
+        "label": "Web"
+      }
+    ],
+    "ticksY": true,
+    "stackedPercent": true
+  }
+}
+```
+
 ### Rate with its unit and change
 
 A rate or price whose unit belongs beside it — an exchange rate, a cost per token — with the change over the window in red or green.
@@ -945,180 +1246,21 @@ A cumulative count heading for a hard cap — the limit drawn as a target line s
 }
 ```
 
-### Trend on a gradient card
-
-The board's main trend on a gradient card — one series in the card's ink.
-
-```json
-{
-  "title": "Sessions",
-  "actions": [
-    {
-      "title": "Analytics",
-      "type": "link",
-      "url": "https://example.com/sessions"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "339,170",
-      "subtitle": "vs last month",
-      "badge": {
-        "text": "+8.3%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
-    },
-    "labels": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-    ],
-    "datasets": [
-      {
-        "data": [
-          {
-            "value": 41000
-          },
-          {
-            "value": 52000
-          },
-          {
-            "value": 48000
-          },
-          {
-            "value": 60000
-          },
-          {
-            "value": 58000
-          },
-          {
-            "value": 80170
-          }
-        ],
-        "label": "Sessions",
-        "color": "Light"
-      }
-    ],
-    "fill": true,
-    "ticksY": false,
-    "smooth": true,
-    "grid": false
-  },
-  "color": {
-    "name": "Orange",
-    "style": "Gradient"
-  }
-}
-```
-
-### Multi-series (filled)
-
-Comparing two trends on one chart with a filled area beneath each line.
-
-```json
-{
-  "title": "Traffic breakdown",
-  "actions": [
-    {
-      "title": "Analyze Traffic",
-      "type": "link",
-      "url": "https://example.com/traffic-analysis"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "1,870",
-      "subtitle": "Page views, last 7 days",
-      "badge": {
-        "text": "+18%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
-    },
-    "labels": [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat",
-      "Sun"
-    ],
-    "datasets": [
-      {
-        "data": [
-          {
-            "value": 210
-          },
-          {
-            "value": 240
-          },
-          {
-            "value": 260
-          },
-          {
-            "value": 250
-          },
-          {
-            "value": 290
-          },
-          {
-            "value": 320
-          },
-          {
-            "value": 300
-          }
-        ],
-        "label": "Page Views"
-      },
-      {
-        "data": [
-          {
-            "value": 88
-          },
-          {
-            "value": 96
-          },
-          {
-            "value": 104
-          },
-          {
-            "value": 98
-          },
-          {
-            "value": 115
-          },
-          {
-            "value": 128
-          },
-          {
-            "value": 121
-          }
-        ],
-        "label": "Unique Visitors"
-      }
-    ],
-    "fill": true
-  }
-}
-```
-
 ### More examples
 
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
 
 - `line-week-vs-average` — **This week against the average.** This period's line against a quieter typical one, each total in the header with its unit.
 - `line-campaign-two` — **Visits and bookings over a week.** Two related series over a short window — visited and booked — with each total in the header and the change on the right.
+- `line-gradient` — **Trend on a gradient card.** The board's main trend on a gradient card — one series in the card's ink.
 - `line-contrast` — **Trend on a contrast card.** A single trend that should read first in the room, on a contrast card.
+- `line-multi-series` — **Multi-series (filled).** Comparing two trends on one chart with a filled area beneath each line.
 - `line-ops-latency` — **Latency trend (unit postfix).** An average/percentile metric over time where each point carries a unit (ms, %, $).
 - `line-traffic-alert` — **Trend with an info alert.** A trend where a spike has a known cause — add an info alert so viewers don't misread it.
 - `line-multi-header` — **Trend with a header strip.** One endpoint should carry several headline numbers above a single trend — visitors, new visitors, engagement and the running total, instead of four separate KPI widgets.
 - `line-vs-previous-period` — **This period vs the last one.** A trend that should be read against the same window before it — this week vs last week, this year vs last year.
 - `line-target` — **Trend toward a target.** A metric tracked against a goal, quota or budget — MRR toward this quarter's target, spend against a monthly budget.
+- `line-stacked-vs-last-year` — **Stacked total against last year.** A total split into its parts that should also be read against the same window a year earlier — MRR by plan vs last year. Send last year's total as a `Comparison` series; it is drawn against the top of the stack.
 - `line-smooth-clean` — **Smooth curve, no gridlines.** A longer trend read for its shape rather than its exact values — daily active users over two weeks on a wallboard.
 - `line-icon-hint` — **Chart with a title icon and an explanation.** A chart whose metric needs defining for the people reading it (who counts as an active user), with an icon that ties it to the KPI tiles beside it.
 - `line-color` — **Chart on a coloured card.** The trend a board is built around, given the brand colour so it reads as the headline chart rather than one card among many.
@@ -1149,4 +1291,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Setting `fill`, `grid` or `points` just to make the chart look finished — omit them. The defaults (filled area, faint value gridlines, dots only on short series, straight segments) are the designed look; the fields exist only to switch an effect off (`fill: false`, `grid: false`, `points: false`) or to ask for curves (`smooth: true`).
 - Sending a previous period as an ordinary second series — set `style: "Comparison"` on it so it reads as the baseline (a dashed grey ghost) rather than a competing line, and label it with the period (`"Last week"`, `"2025"`).
 - Using a flat second series, or a header block, to show a goal — send `target: { "value": 50000, "label": "Q3 goal" }` instead. It draws one labelled line and keeps it on the chart even when every reading is below it.
+- Stacking series that do not add up — `stacked: true` says the top edge is a total. Rates, averages and series in different units are separate lines; leave `stacked` out.
+- Sending percentages to a 100% chart — with `stackedPercent: true` send the real values (users, dollars); the chart works out each part's share per column and still shows the value in the tooltip.
+- Sending a negative value to a stacked chart — bands cannot hang below zero, and the response fails validation. For gains and losses use a BarChart.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

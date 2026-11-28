@@ -167,7 +167,16 @@
                   "clock",
                   "progress",
                   "image",
-                  "list"
+                  "list",
+                  "funnel",
+                  "treemap",
+                  "scatter",
+                  "radar",
+                  "cohort",
+                  "sankey",
+                  "rings",
+                  "map",
+                  "feed"
                 ],
                 "description": "Widget type."
               },
@@ -256,7 +265,16 @@
                   "clock",
                   "progress",
                   "image",
-                  "list"
+                  "list",
+                  "funnel",
+                  "treemap",
+                  "scatter",
+                  "radar",
+                  "cohort",
+                  "sankey",
+                  "rings",
+                  "map",
+                  "feed"
                 ],
                 "description": "Widget type."
               },
@@ -398,7 +416,16 @@
                   "clock",
                   "progress",
                   "image",
-                  "list"
+                  "list",
+                  "funnel",
+                  "treemap",
+                  "scatter",
+                  "radar",
+                  "cohort",
+                  "sankey",
+                  "rings",
+                  "map",
+                  "feed"
                 ],
                 "description": "Widget type."
               },
