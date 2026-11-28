@@ -403,6 +403,18 @@
       },
       "additionalProperties": false,
       "nullable": true
+    },
+    "stacked": {
+      "title": "Stacked area",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
+    },
+    "stackedPercent": {
+      "title": "Show as 100%",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
     }
   },
   "additionalProperties": false

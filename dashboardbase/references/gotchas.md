@@ -52,7 +52,7 @@ response, but dashboardbase parses the body of every 2xx, and a 204 has no body 
 lands in an error state, not an empty one. There is no "empty" outcome in the contract. Always answer
 with `200` and a valid payload that *says* there is nothing:
 
-- **A chart bucketed over a date range** (LineChart / BarChart over days, weeks or months, ContributionsGrid) — emit **every** bucket in the requested window with `{ "value": 0 }`, including when every bucket is zero. A flat zero line is the honest answer and reads as intentional; a blank widget reads as broken. Set `header.title` to `"0"` so the tile still says something.
+- **A chart bucketed over a date range** (LineChart / BarChart over days, weeks or months, ContributionsGrid) — emit **every** bucket in the requested window with `{ "value": 0 }`, including when every bucket is zero. A Cohort is the same per row: one value for every period the cohort has finished, `0` where nobody was active — a missing period shifts every later column. A flat zero line is the honest answer and reads as intentional; a blank widget reads as broken. Set `header.title` to `"0"` so the tile still says something.
 - **A gauge** — send `value: 0` against the real `maxValue`. Do not signal emptiness with `maxValue: 0`; that is rejected.
 - **A Table with no rows** — send one placeholder row whose first cell carries the message (e.g. `"No customers yet"`), padded with `{ "text": "" }` cells so the row matches the header count.
 - **A Pie/Donut with no categories** — send a single slice labelled `"No data"` with value `0`. There is no honest way to draw a share-of-total of nothing, so draw the absence instead.

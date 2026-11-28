@@ -1,10 +1,10 @@
 ---
 name: dashboardbase
-description: Use when designing or creating a dashboardbase dashboard end-to-end (which widgets, which layout — with or without an account), or when building, wiring, or debugging an HTTP endpoint that dashboardbase polls to render a widget (BarChart, Clock, ContributionsGrid, Countdown, DonutChart, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Status, Table, Text), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint: adding alerting, action links, a header or badge, another chart series, or an event webhook. Covers the full workflow (design from a ready-made recipe or the project's data, choose widgets, pick a layout, build endpoints, write the setup file, validate, hand over as a link or a file), the response envelope, JSON schemas per widget, the recommended authentication (verifying the Ed25519 signature dashboardbase already sends), refresh intervals, hosting requirements, and a go-live checklist.
+description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, an event webhook). Covers the full workflow (design from a recipe or the project's data, choose widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting requirements, and a go-live checklist.
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-11-25T19:51:23Z"
+  generated-at: "2026-11-28T16:43:48Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -35,10 +35,18 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
    | The data answers… | Use | Rather than |
    | --- | --- | --- |
    | "What is the number right now?" | **KPI** — add `trend` for its recent shape, `progress` for a goal | A chart with one point |
-   | "How is it changing over time?" (7+ points) | **LineChart** | A BarChart of 30 daily bars |
+   | "How is it changing over time?" (7+ points) | **LineChart** — stacked for parts of a total, `stackedPercent` for the mix | A BarChart of 30 daily bars |
    | "How do a few categories or periods compare?" | **BarChart** — stacked for parts of a total | A pie with more than 6 slices |
    | "How is one total split?" (2–6 parts) | **DonutChart** or **PieChart** | Either, for values that don't sum to a whole |
-   | "How close to a limit or a goal?" | **GaugeChart** for one, **ProgressList** for several | One KPI per goal |
+   | "How is one total split?" (6–40 parts) | **Treemap** — real amounts; tiles sized and shaded for you | A donut with 15 slices |
+   | "How do two measures relate? Who is the outlier?" | **Scatter** — `size` on each point makes it a bubble chart | A Table of pairs nobody can compare |
+   | "How does one profile score across 3–8 dimensions?" | **Radar** — a second series is the dashed reference | A BarChart with one bar per dimension in different units |
+   | "How many of each signup cohort stay?" | **Cohort** — real counts, first value the cohort size | A LineChart per cohort |
+   | "Where does the volume go between stages?" | **Sankey** — `from`, `to`, `value` per flow; stages are laid out for you | A Table of from/to pairs |
+   | "What just happened?" — signups, payments, deploys as they happen | **ActivityFeed** — emoji, sentence, ISO `time`, newest first; webhook events slide in live | A Table sorted by date |
+   | "Where are they?" — offices, regions, customers, orders on a map | **WorldMap** — one pin per place with `lat`/`lng` and a `subtitle`; colour and `pulse` the one that matters | A Table of cities with no sense of where they are |
+   | "Where do people drop off?" — ordered steps one group passes through | **Funnel** — real counts per stage; the conversions are worked out | A BarChart of step counts with no conversion |
+   | "How close to a limit or a goal?" | **GaugeChart** for one, **Rings** for 2–4 goals each against its own target, **ProgressList** for more | One KPI per goal |
    | "Which ones?" — rows with a few attributes, a top 10 | **Table** | A chart with 10 unlabelled series |
    | "What's next / what just happened?" — reminders, activity, people, an agenda | **List** — a title and detail per row, led by a date, picture or icon | A Table whose columns don't line up |
    | "Is it OK?" | **Status** — one indicator per widget | A KPI showing the word "Up" |
@@ -47,21 +55,30 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
 
    The full list, with each widget's setup-file `type`:
 
+- **ActivityFeed** (setup-file type `feed`) — building an activity feed / event log / live stream of what just happened (signups, orders, deploys, payments).
 - **BarChart** (setup-file type `bar`) — building a bar chart / grouped or stacked bars / comparison by category / bars with a rate line (combo chart).
 - **Clock** (setup-file type `clock`) — building a clock / current-time / timezone tile.
+- **Cohort** (setup-file type `cohort`) — building a cohort / retention grid / how many of each signup cohort are still active / churn by cohort.
 - **ContributionsGrid** (setup-file type `contributions`) — building a GitHub-style contributions / activity heatmap grid.
 - **Countdown** (setup-file type `countdown`) — building a countdown / days-until / time-remaining tile.
 - **DonutChart** (setup-file type `donut`) — building a donut chart / ring breakdown.
+- **Funnel** (setup-file type `funnel`) — building a funnel / conversion steps / pipeline stages / drop-off between steps.
 - **GaugeChart** (setup-file type `gauge`) — building a gauge / dial / progress indicator.
 - **Image** (setup-file type `image`) — building an image / meme / GIF / picture tile.
 - **KPI** (setup-file type `kpi`) — building a single-number / headline / KPI tile.
-- **LineChart** (setup-file type `line`) — building a line chart / time series / trend over time.
+- **LineChart** (setup-file type `line`) — building a line chart / time series / trend over time / stacked or 100% area chart.
 - **List** (setup-file type `list`) — building a list of items — reminders, recent activity, people to follow up, an agenda, latest reviews.
 - **PieChart** (setup-file type `pie`) — building a pie chart / share-of-total / breakdown.
 - **ProgressList** (setup-file type `progress`) — building a list of labelled progress / goal / capacity bars.
+- **Radar** (setup-file type `radar`) — building a radar / spider chart / scores across several dimensions / a profile against a target or competitor.
+- **Rings** (setup-file type `rings`) — building goal rings / activity rings / several goals against their targets in one card / a radial progress chart.
+- **Sankey** (setup-file type `sankey`) — building a sankey / flow diagram / where traffic, money or users go between stages / source → page → outcome.
+- **Scatter** (setup-file type `scatter`) — building a scatter or bubble chart / two measures per item / correlation / outliers.
 - **Status** (setup-file type `status`) — building a status / health / up-or-down indicator.
 - **Table** (setup-file type `table`) — building a table / list / rows-and-columns widget.
 - **Text** (setup-file type `text`) — building a text / quote / announcement / message-of-the-day tile.
+- **Treemap** (setup-file type `treemap`) — building a treemap / share of a total split into many parts / revenue by product, spend by team, storage by folder.
+- **WorldMap** (setup-file type `map`) — building a world map / pins on a map / where offices, customers, servers or orders are / locations or countries around the world.
 
 <details>
 <summary><b>One widget or four? — a worked example</b></summary>
@@ -248,7 +265,7 @@ Dashboards read dramatically better when every widget uses the styling surface t
 - **Give a row its own actions.** A Table row ends in a ⋮ menu when one of its cells carries `actions` — the same `{ "title", "type": "link", "url" }` list the widget's own menu takes (at most 6, one cell per row): open the order, refund it, view the customer.
 - **Give a KPI its recent shape with `trend`** when the endpoint has the readings anyway: `"trend": [...]`, a plain array of numbers oldest first, ending with the headline value — or `{ "values": [...], "color", "smooth", "fill" }` when the line needs styling. A Table cell takes the same `trend`. It draws a sparkline beside the number where the tile has room and is left out where it doesn't — never move a number into a chart to get one. Add `"type": "Bars"` to the object form for small bars instead of a line (three bars for this month against the last two, a dozen for a run of days). A KPI that is also a share of something (units sold of stock, seats filled) can draw its `progress` as a ring beside the number with `"shape": "Ring"` — in the trend's place, so send one or the other. Across a row of KPIs, mixing a line, bars and a ring reads as designed rather than repetitive.
 - **Show a goal or a baseline as data, not decoration.** A goal, quota, budget or SLA goes in `target: { "value": 50000, "label": "Q3 goal" }` on a LineChart or BarChart — one labelled line the axis always stretches to include. A previous period on a LineChart is an extra dataset with `"style": "Comparison"` (a dashed grey line behind the current one, compared in the tooltip). Send either only when the goal asks for it; never fake one with a flat or duplicate series.
-- **Stack parts of a total; put a rate on its own axis.** When BarChart series are parts of one whole in the same unit (MRR by plan, visitors by channel), send `"stacked": true` and the total in `header.title`. When the goal pairs a volume with a rate (signups and conversion, orders and AOV), keep the volume as bars and send the rate as a dataset with `"type": "Line"` and `"axis": "Right"`, its unit in each value's `postfix`. Never stack rates or mixed units, and never plot a percentage on the same axis as counts.
+- **Stack parts of a total; put a rate on its own axis.** When BarChart or LineChart series are parts of one whole in the same unit (MRR by plan, visitors by channel), send `"stacked": true` and the total in `header.title`; on a LineChart, `"stackedPercent": true` shows each part's share of 100% instead — still send the real values. When the goal pairs a volume with a rate (signups and conversion, orders and AOV), keep the volume as bars and send the rate as a dataset with `"type": "Line"` and `"axis": "Right"`, its unit in each value's `postfix`. Never stack rates or mixed units, and never plot a percentage on the same axis as counts.
 - **Add link `actions`** so a widget clicks through to the underlying tool (Stripe, your admin, a runbook).
 - **Design for the big screen too.** A dashboard can be shown on a wall-mounted TV (paired as a display device) and viewed from across a room. Nothing extra to build — a TV renders the same widget endpoints — but the styling above is exactly what makes it read at a distance: large headline numbers, high-contrast badges, and an echoed date range beat dense tables and tiny labels on a 55" screen.
 
@@ -263,7 +280,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Creating a **complete dashboard** from scratch | Follow "Creating a dashboard end-to-end" above, with `references/dashboard-recipes.md` for what goes on it and `references/setup-files.md` for layouts and the setup file |
 | **Deciding what goes on a dashboard** — the user named a domain, or only said "a dashboard" | `references/dashboard-recipes.md` |
 | The user has **no dashboardbase account** yet | "No dashboardbase account yet" above |
-| Building a **BarChart / Clock / ContributionsGrid / Countdown / DonutChart / GaugeChart / Image / KPI / LineChart / List / PieChart / ProgressList / Status / Table / Text** endpoint | `references/<widget>.md` (e.g. `references/kpi.md`, `references/bar-chart.md`) |
+| Building a **ActivityFeed / BarChart / Clock / Cohort / ContributionsGrid / Countdown / DonutChart / Funnel / GaugeChart / Image / KPI / LineChart / List / PieChart / ProgressList / Radar / Rings / Sankey / Scatter / Status / Table / Text / Treemap / WorldMap** endpoint | `references/<widget>.md` (e.g. `references/kpi.md`, `references/bar-chart.md`) |
 | Writing a **setup file** (declarative dashboard config) | `references/setup-files.md` (and `assets/setup-file.schema.json` for full schema) |
 | **Handing a finished dashboard to the user** — a setup link they click, or the file they upload | `references/setup-files.md` → "How to load your setup file into dashboardbase" |
 | Deciding between **one endpoint per widget** and **one shared endpoint** (`?widget=`) | `references/endpoint-layout.md` |
@@ -277,7 +294,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Shipping to **production** | `references/go-live-checklist.md` |
 | **First-time** users wanting an extended walkthrough | `references/quickstart.md` |
 
-The widget reference filenames are: `bar-chart.md`, `clock.md`, `contributions-grid.md`, `countdown.md`, `donut-chart.md`, `gauge-chart.md`, `image.md`, `kpi.md`, `line-chart.md`, `list.md`, `pie-chart.md`, `progress-list.md`, `status.md`, `table.md`, `text.md`.
+The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.md`, `cohort.md`, `contributions-grid.md`, `countdown.md`, `donut-chart.md`, `funnel.md`, `gauge-chart.md`, `image.md`, `kpi.md`, `line-chart.md`, `list.md`, `pie-chart.md`, `progress-list.md`, `radar.md`, `rings.md`, `sankey.md`, `scatter.md`, `status.md`, `table.md`, `text.md`, `treemap.md`, `world-map.md`.
 
 ## Always-true rules (no need to read anything to apply these)
 
@@ -385,11 +402,14 @@ Unlike the styling enums above, alert levels are **lowercase**:
 
 ## Supported widgets
 
+- ActivityFeed
 - BarChart
 - Clock
+- Cohort
 - ContributionsGrid
 - Countdown
 - DonutChart
+- Funnel
 - GaugeChart
 - Image
 - KPI
@@ -397,12 +417,18 @@ Unlike the styling enums above, alert levels are **lowercase**:
 - List
 - PieChart
 - ProgressList
+- Radar
+- Rings
+- Sankey
+- Scatter
 - Status
 - Table
 - Text
+- Treemap
+- WorldMap
 
 Each has its own reference file under `references/` — see the filename list above.
 
 ---
 
-*Skill generated at `2026-11-25T19:51:23Z` from the dashboardbase API contract.*
+*Skill generated at `2026-11-28T16:43:48Z` from the dashboardbase API contract.*

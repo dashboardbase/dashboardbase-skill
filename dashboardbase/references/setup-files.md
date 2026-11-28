@@ -39,11 +39,14 @@ Mappings that create widgets (States B, C, and D) declare the widget with a `typ
 
 | Widget | Setup-file `type` | Reference |
 | --- | --- | --- |
+| ActivityFeed | `feed` | `references/activity-feed.md` |
 | BarChart | `bar` | `references/bar-chart.md` |
 | Clock | `clock` | `references/clock.md` |
+| Cohort | `cohort` | `references/cohort.md` |
 | ContributionsGrid | `contributions` | `references/contributions-grid.md` |
 | Countdown | `countdown` | `references/countdown.md` |
 | DonutChart | `donut` | `references/donut-chart.md` |
+| Funnel | `funnel` | `references/funnel.md` |
 | GaugeChart | `gauge` | `references/gauge-chart.md` |
 | Image | `image` | `references/image.md` |
 | KPI | `kpi` | `references/kpi.md` |
@@ -51,9 +54,15 @@ Mappings that create widgets (States B, C, and D) declare the widget with a `typ
 | List | `list` | `references/list.md` |
 | PieChart | `pie` | `references/pie-chart.md` |
 | ProgressList | `progress` | `references/progress-list.md` |
+| Radar | `radar` | `references/radar.md` |
+| Rings | `rings` | `references/rings.md` |
+| Sankey | `sankey` | `references/sankey.md` |
+| Scatter | `scatter` | `references/scatter.md` |
 | Status | `status` | `references/status.md` |
 | Table | `table` | `references/table.md` |
 | Text | `text` | `references/text.md` |
+| Treemap | `treemap` | `references/treemap.md` |
+| WorldMap | `map` | `references/world-map.md` |
 
 Write `type` with these slugs. The importer also reads `widgetType` as an alias, and either key accepts the widget's PascalCase name (`Status`, `LineChart`), so a file written from a plan's `Type:` line still imports. Give only one of the two; if both are present, `type` wins and the validator warns.
 
@@ -277,9 +286,9 @@ A layout is a starting point; these rules are what make the result look finished
 
 | Slot role | Recommended widgets |
 | --- | --- |
-| `Kpi` | Clock, Countdown, GaugeChart, KPI, Status |
-| `Primary` | BarChart, ContributionsGrid, Image, LineChart, List, ProgressList, Table, Text |
-| `Secondary` | BarChart, Clock, ContributionsGrid, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| `Kpi` | Clock, Countdown, GaugeChart, KPI, Rings, Status |
+| `Primary` | ActivityFeed, BarChart, Cohort, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Radar, Sankey, Scatter, Table, Text, Treemap, WorldMap |
+| `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 ### Recommended widget sizes
 
@@ -288,11 +297,14 @@ tile has no room for its axis. Prefer the default when nothing else dictates the
 
 | Widget | Minimum | Default | Slot roles |
 | --- | --- | --- | --- |
+| ActivityFeed | `w:3 h:3` | `w:4 h:5` | Secondary, Primary |
 | BarChart | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
 | Clock | `w:2 h:1` | `w:3 h:1` | Kpi, Secondary |
+| Cohort | `w:6 h:4` | `w:8 h:5` | Primary |
 | ContributionsGrid | `w:6 h:3` | `w:12 h:3` | Primary, Secondary |
 | Countdown | `w:2 h:1` | `w:3 h:1` | Kpi |
 | DonutChart | `w:4 h:3` | `w:4 h:5` | Secondary |
+| Funnel | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
 | GaugeChart | `w:3 h:2` | `w:4 h:3` | Kpi, Secondary |
 | Image | `w:3 h:2` | `w:6 h:4` | Primary, Secondary |
 | KPI | `w:2 h:1` | `w:3 h:1` | Kpi |
@@ -300,9 +312,15 @@ tile has no room for its axis. Prefer the default when nothing else dictates the
 | List | `w:3 h:2` | `w:4 h:4` | Secondary, Primary |
 | PieChart | `w:4 h:3` | `w:4 h:5` | Secondary |
 | ProgressList | `w:3 h:2` | `w:4 h:4` | Primary, Secondary |
+| Radar | `w:4 h:4` | `w:5 h:5` | Primary, Secondary |
+| Rings | `w:3 h:3` | `w:4 h:4` | Kpi, Secondary |
+| Sankey | `w:6 h:4` | `w:8 h:5` | Primary |
+| Scatter | `w:4 h:3` | `w:6 h:5` | Primary |
 | Status | `w:2 h:1` | `w:3 h:1` | Kpi |
 | Table | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
 | Text | `w:3 h:2` | `w:4 h:3` | Primary, Secondary |
+| Treemap | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
+| WorldMap | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
 
 ### Layouts
 
@@ -325,7 +343,7 @@ A balanced dashboard with KPIs and charts to get you started.
 | 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:0 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
-| 6 | `x:8 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 6 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Reversed Starter Kit
 
@@ -337,7 +355,7 @@ A starter kit with the second row's column order reversed.
 | 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 5 | `x:0 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 | 6 | `x:4 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
 
 #### Starter Kit Single Column
@@ -377,7 +395,7 @@ A starter kit with the second row split into two.
 | 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:12 h:3` | `Secondary` | any `Secondary` widget |
+| 6 | `x:0 y:3` | `w:12 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Starter Kit - Three Columns
 
@@ -389,9 +407,9 @@ A starter kit with three columns in the second row.
 | 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:4 h:5` | `Primary` | BarChart, Image, List, ProgressList, Table, Text |
-| 6 | `x:4 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 7 | `x:8 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 5 | `x:0 y:1` | `w:4 h:5` | `Primary` | ActivityFeed, BarChart, Funnel, Image, List, ProgressList, Radar, Scatter, Table, Text, Treemap, WorldMap |
+| 6 | `x:4 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
+| 7 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Two Columns
 
@@ -400,7 +418,7 @@ Two full-height columns side by side, one wide and one narrow.
 | Slot | position | size | role | fits |
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
-| 2 | `x:8 y:0` | `w:4 h:6` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 2 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Spotlight
 
@@ -410,7 +428,7 @@ A wide full-height panel beside a stacked pair in a narrow column.
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
 | 2 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:8 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 3 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Reversed Spotlight
 
@@ -419,7 +437,7 @@ A stacked pair in a narrow column beside a wide full-height panel.
 | Slot | position | size | role | fits |
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:0 y:1` | `w:4 h:5` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 2 | `x:0 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 | 3 | `x:4 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
 
 #### Overview
@@ -434,9 +452,9 @@ Four KPIs, a wide chart beside a breakdown, then three cards — the classic ana
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:0 y:1` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
 | 6 | `x:8 y:1` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Pair and Trio
 
@@ -450,9 +468,9 @@ Four KPIs, two charts side by side, then three cards below.
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:0 y:1` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
 | 6 | `x:6 y:1` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Wide Chart and Trio
 
@@ -465,9 +483,9 @@ Four KPIs, one full-width chart, then three cards below.
 | 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 7 | `x:4 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 8 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 6 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 7 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 8 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Storage
 
@@ -496,7 +514,7 @@ A headline chart beside a 2×2 grid of KPIs, then a breakdown beside a wide char
 | 3 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:6 y:1` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 5 | `x:9 y:1` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 6 | `x:0 y:2` | `w:4 h:4` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 6 | `x:0 y:2` | `w:4 h:4` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 | 7 | `x:4 y:2` | `w:8 h:4` | `Primary` | any `Primary` widget |
 
 #### Mosaic
@@ -522,7 +540,7 @@ Two KPIs over a wide list, with a tall card running down the right.
 | 1 | `x:0 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 2 | `x:4 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 3 | `x:0 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
-| 4 | `x:8 y:0` | `w:4 h:6` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 4 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Strip, Chart and Table
 
@@ -532,7 +550,7 @@ A full-width stat strip, a chart under it, then a full-width list — a page abo
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:12 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 2 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 3 | `x:0 y:3` | `w:12 h:3` | `Secondary` | any `Secondary` widget |
+| 3 | `x:0 y:3` | `w:12 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Trio, Chart and Table
 
@@ -545,8 +563,8 @@ Three KPIs across the top, a wide chart beside a narrow one, then a table beside
 | 3 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:0 y:1` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
 | 5 | `x:8 y:1` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:8 h:3` | `Secondary` | any `Secondary` widget |
-| 7 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 6 | `x:0 y:3` | `w:8 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 7 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### KPI Rail
 
@@ -554,12 +572,12 @@ A wide chart with three KPIs stacked beside it, then a table beside a feed.
 
 | Slot | position | size | role | fits |
 | --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:3` | `Primary` | any `Primary` widget |
+| 1 | `x:0 y:0` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, WorldMap |
 | 2 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 3 | `x:8 y:1` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
 | 4 | `x:8 y:2` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:3` | `w:8 h:3` | `Secondary` | any `Secondary` widget |
-| 6 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 5 | `x:0 y:3` | `w:8 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 6 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 #### Trio and Rail
 
@@ -568,10 +586,10 @@ A stat strip, a wide chart and two cards under it, with a tall list running down
 | Slot | position | size | role | fits |
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:8 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:0 y:1` | `w:8 h:3` | `Primary` | any `Primary` widget |
+| 2 | `x:0 y:1` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, WorldMap |
 | 3 | `x:0 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
 | 4 | `x:4 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 5 | `x:8 y:0` | `w:4 h:6` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 5 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, WorldMap |
 
 #### Hero and Rail
 
@@ -581,9 +599,9 @@ A hero chart, a stat strip and a second chart down the left, with two cards stac
 | --- | --- | --- | --- | --- |
 | 1 | `x:0 y:0` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
 | 2 | `x:0 y:2` | `w:8 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:0 y:3` | `w:8 h:3` | `Primary` | any `Primary` widget |
-| 4 | `x:8 y:0` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
-| 5 | `x:8 y:3` | `w:4 h:3` | `Secondary` | BarChart, Clock, DonutChart, GaugeChart, Image, List, PieChart, ProgressList, Table, Text |
+| 3 | `x:0 y:3` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, WorldMap |
+| 4 | `x:8 y:0` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
+| 5 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, WorldMap |
 
 ### When no layout fits
 
