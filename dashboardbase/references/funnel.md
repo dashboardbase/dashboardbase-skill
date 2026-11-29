@@ -317,7 +317,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       ],
       "type": "string",
       "title": "Conversion from",
-      "default": 0,
+      "default": "Previous",
       "nullable": true
     },
     "ticksX": {

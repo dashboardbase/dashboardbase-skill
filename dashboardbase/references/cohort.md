@@ -173,7 +173,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       ],
       "type": "string",
       "title": "Period",
-      "default": 1,
+      "default": "Week",
       "nullable": true
     },
     "display": {
@@ -183,7 +183,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       ],
       "type": "string",
       "title": "Cells show",
-      "default": 0,
+      "default": "Percent",
       "nullable": true
     },
     "average": {

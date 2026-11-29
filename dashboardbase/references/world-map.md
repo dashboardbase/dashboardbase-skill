@@ -326,6 +326,23 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       "type": "boolean",
       "default": true,
       "nullable": true
+    },
+    "region": {
+      "enum": [
+        "World",
+        "Europe",
+        "NorthAmerica",
+        "SouthAmerica",
+        "Americas",
+        "Africa",
+        "MiddleEast",
+        "Asia",
+        "Oceania"
+      ],
+      "type": "string",
+      "title": "Region",
+      "default": "World",
+      "nullable": true
     }
   },
   "additionalProperties": false
@@ -469,6 +486,20 @@ Send one pin per place. Place it by `country` — an ISO code (`PT`, `PRT`) or i
 ```
 
 A `country` pin sits inside that country, near its middle; `lat`/`lng` win when both are sent. `lat` runs from -90 (south) to 90 (north) and `lng` from -180 (west) to 180 (east). The map shows 83°N to 56°S, so a pin in Antarctica or the high Arctic sits on the edge. `subtitle` is the tooltip's second line — the number that place is pinned for. `autoplay: false` keeps tooltips to hover only.
+
+When every place is on one continent, set `region` so the map frames that part of the world alone and fills the card — the whole world is twice as wide as it is tall and leaves the card's top and bottom empty:
+
+```json
+{
+  "region": "Europe",
+  "pins": [
+    { "label": "Copenhagen", "lat": 55.68, "lng": 12.57, "subtitle": "8 people · HQ" },
+    { "label": "Lisbon", "lat": 38.72, "lng": -9.14, "subtitle": "3 people" }
+  ]
+}
+```
+
+`region` frames one part of the world: `Europe` (72°N–34°N, 25°W–45°E — Iceland to the Caspian), `NorthAmerica` (75°N–7°N, 170°W–50°W — Alaska to Panama), `SouthAmerica` (13°N–56°S, 92°W–30°W), `Americas` (both, 75°N–56°S, 170°W–30°W), `Africa` (38°N–36°S, 20°W–55°E), `MiddleEast` (43°N–11°N, 25°E–65°E — Egypt and Turkey to Iran), `Asia` (56°N–11°S, 60°E–150°E — India to Japan and Indonesia) and `Oceania` (0°–48°S, 110°E–180°). `World` (the default) is the whole map. The map does not pan or zoom; `region` is the view.
 
 
 
@@ -768,68 +799,158 @@ Customers placed where they are, read on hover rather than cycling — for a boa
 }
 ```
 
-### World map on a coloured card
+### Offices across Europe
 
-Where a team is, on the brand colour so it reads as the headline card.
+Every place on one continent, framed to that region so the map fills the card rather than leaving it a thin strip.
 
 ```json
 {
-  "title": "Our team",
+  "title": "Desks free in Europe",
   "actions": [
     {
-      "title": "Open directory",
+      "title": "Book a desk",
       "type": "link",
-      "url": "https://example.com/team"
+      "url": "https://example.com/desks"
     }
   ],
   "data": {
     "header": {
-      "title": "24 people",
-      "subtitle": "Across 6 cities"
+      "title": "64",
+      "subtitle": "Desks free across 8 offices"
     },
     "pins": [
       {
         "label": "Copenhagen",
         "lat": 55.68,
         "lng": 12.57,
-        "subtitle": "8 people · HQ",
+        "subtitle": "14 desks free · HQ",
+        "color": "Blue",
         "pulse": true
       },
       {
         "label": "London",
         "lat": 51.51,
         "lng": -0.13,
-        "subtitle": "4 people"
+        "subtitle": "9 desks free"
+      },
+      {
+        "label": "Dublin",
+        "lat": 53.35,
+        "lng": -6.26,
+        "subtitle": "6 desks free"
+      },
+      {
+        "label": "Berlin",
+        "lat": 52.52,
+        "lng": 13.4,
+        "subtitle": "11 desks free"
+      },
+      {
+        "label": "Stockholm",
+        "lat": 59.33,
+        "lng": 18.07,
+        "subtitle": "5 desks free"
       },
       {
         "label": "Lisbon",
         "lat": 38.72,
         "lng": -9.14,
-        "subtitle": "3 people"
+        "subtitle": "7 desks free"
       },
+      {
+        "label": "Warsaw",
+        "lat": 52.23,
+        "lng": 21.01,
+        "subtitle": "4 desks free"
+      },
+      {
+        "label": "Madrid",
+        "lat": 40.42,
+        "lng": -3.7,
+        "subtitle": "8 desks free"
+      }
+    ],
+    "region": "Europe"
+  }
+}
+```
+
+### Store orders across North America
+
+Places spread over one continent — stores, warehouses, field teams — framed to it so the cities sit apart instead of in one cluster.
+
+```json
+{
+  "title": "Store orders today",
+  "actions": [
+    {
+      "title": "Open stores",
+      "type": "link",
+      "url": "https://example.com/stores"
+    }
+  ],
+  "data": {
+    "header": {
+      "title": "196",
+      "subtitle": "Orders today across 7 stores"
+    },
+    "pins": [
       {
         "label": "New York",
         "lat": 40.71,
         "lng": -74.01,
-        "subtitle": "5 people"
+        "subtitle": "42 orders",
+        "color": "Success",
+        "pulse": true
+      },
+      {
+        "label": "Los Angeles",
+        "lat": 34.05,
+        "lng": -118.24,
+        "subtitle": "35 orders"
+      },
+      {
+        "label": "Chicago",
+        "lat": 41.88,
+        "lng": -87.63,
+        "subtitle": "28 orders"
       },
       {
         "label": "Toronto",
         "lat": 43.65,
         "lng": -79.38,
-        "subtitle": "2 people"
+        "subtitle": "31 orders"
       },
       {
-        "label": "Singapore",
-        "lat": 1.35,
-        "lng": 103.82,
-        "subtitle": "2 people"
+        "label": "Vancouver",
+        "lat": 49.28,
+        "lng": -123.12,
+        "subtitle": "19 orders"
+      },
+      {
+        "label": "Mexico City",
+        "lat": 19.43,
+        "lng": -99.13,
+        "subtitle": "24 orders"
+      },
+      {
+        "label": "Miami",
+        "lat": 25.76,
+        "lng": -80.19,
+        "subtitle": "17 orders"
       }
-    ]
-  },
-  "color": "Blue"
+    ],
+    "region": "NorthAmerica"
+  }
 }
 ```
+
+### More examples
+
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+
+- `map-asia` — **Cloud regions in Asia.** Where a service runs inside one region of the world, with the region in trouble coloured and pulsing.
+- `map-color` — **World map on a coloured card.** Where a team is, on the brand colour so it reads as the headline card.
 
 ## Validation
 
@@ -855,4 +976,6 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Pulsing every pin — a pulse is a call-out. Pulse the one or two places the card is about.
 - Using a map for a ranking — if the question is "which city has the most", that is a BarChart with `indexAxis: y`. Pin the places when where they are matters.
 - Sending hundreds of pins — past about 50 they cover the map. Group nearby places into one pin per city or region.
+- Pinning a place outside the `region` — a pin outside the region is not drawn. Leave `region` off (the whole world) when the places span continents.
+- Leaving `region` off when every place is on one continent — the whole world is a thin strip on most cards. Set `region` to that continent so the map fills the card.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.
