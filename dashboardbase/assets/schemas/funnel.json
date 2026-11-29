@@ -302,7 +302,7 @@
       ],
       "type": "string",
       "title": "Conversion from",
-      "default": 0,
+      "default": "Previous",
       "nullable": true
     },
     "ticksX": {

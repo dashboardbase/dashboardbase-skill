@@ -442,7 +442,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       ],
       "type": "string",
       "title": "Bar width",
-      "default": 0,
+      "default": "Regular",
       "nullable": true
     },
     "barShape": {
@@ -452,7 +452,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       ],
       "type": "string",
       "title": "Bar ends",
-      "default": 0,
+      "default": "Rounded",
       "nullable": true
     }
   },

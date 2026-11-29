@@ -158,7 +158,7 @@
       ],
       "type": "string",
       "title": "Period",
-      "default": 1,
+      "default": "Week",
       "nullable": true
     },
     "display": {
@@ -168,7 +168,7 @@
       ],
       "type": "string",
       "title": "Cells show",
-      "default": 0,
+      "default": "Percent",
       "nullable": true
     },
     "average": {

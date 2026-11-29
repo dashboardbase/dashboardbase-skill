@@ -311,6 +311,23 @@
       "type": "boolean",
       "default": true,
       "nullable": true
+    },
+    "region": {
+      "enum": [
+        "World",
+        "Europe",
+        "NorthAmerica",
+        "SouthAmerica",
+        "Americas",
+        "Africa",
+        "MiddleEast",
+        "Asia",
+        "Oceania"
+      ],
+      "type": "string",
+      "title": "Region",
+      "default": "World",
+      "nullable": true
     }
   },
   "additionalProperties": false
