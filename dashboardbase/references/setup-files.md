@@ -823,7 +823,7 @@ If they declined the link in the first place, none of this applies — give them
 For a user who would rather not have their config uploaded by you. Tell them the exact steps:
 
 1. Sign in at app.dashboardbase.com (or sign up — the home page of a new workspace has the same button).
-2. Press **Import config** on the home page. To add to a dashboard that already exists, open it in the editor and drop the file anywhere on it instead.
+2. On the home page, open the arrow beside **New dashboard** and pick **Import config**. To add to a dashboard that already exists, open it in the editor and drop the file anywhere on it instead.
 3. Drop `.dashboardbase/<slug>.json` onto the box, or press **Upload file** and pick it.
 4. Enter credentials if the endpoints need any, wait for the endpoint check, press **Import**, then **Publish**.
 
