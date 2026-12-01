@@ -125,7 +125,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
 
    **Route 1 — a setup link they click.** If the `create_setup_link` tool is available (the dashboardbase MCP server), call it with the file — it posts it and hands back the link with what to tell the user. Otherwise `POST` the file as the raw body to `https://api.dashboardbase.com/tools/v1/setup-links` — no account, no API key, no org ID, and no `{"content": …}` wrapper. You get back `id`, `url` (e.g. `https://app.dashboardbase.com/i/V1v3rZ8Qk2mN4pR6tY8uWx`) and `expiresAt`.
 
-   **Route 2 — they upload the file.** Nothing to post. Tell them where the file is and what to do with it: sign in at app.dashboardbase.com, press **Import config** on the home page, then drop `.dashboardbase/<slug>.json` onto the box, press **Upload file**, or paste its contents.
+   **Route 2 — they upload the file.** Nothing to post. Tell them where the file is and what to do with it: sign in at app.dashboardbase.com, open the arrow beside **New dashboard** on the home page and pick **Import config**, then drop `.dashboardbase/<slug>.json` onto the box, press **Upload file**, or paste its contents.
 
    **Either way, say what happens next** — a bare link or a bare path is not a handover. In your own words:
 
