@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Render places as pins on a dotted world map — offices, data centres, customers, live orders — each with a name and a line of detail in its tooltip. Pins take the card's ink; colour one to call it out (a region down, the office with the most free desks) and set `pulse` to make it breathe. Tooltips take turns on their own, one pin at a time, so a wall screen tells the story without anyone hovering.
+Render places as pins on a dotted world map — or colour whole countries in (`areas`) with a list of them under the map, for a share of the world by country — offices, data centres, customers, live orders — each with a name and a line of detail in its tooltip. Pins take the card's ink; colour one to call it out (a region down, the office with the most free desks) and set `pulse` to make it breathe. Tooltips take turns on their own, one pin at a time, so a wall screen tells the story without anyone hovering.
 
 In a setup file, this widget's `type` is `map` (see `references/setup-files.md`).
 
@@ -14,9 +14,6 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "pins"
-  ],
   "type": "object",
   "properties": {
     "header": {
@@ -138,7 +135,6 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "pins": {
       "maxItems": 50,
-      "minItems": 1,
       "type": "array",
       "items": {
         "required": [
@@ -198,6 +194,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         },
         "additionalProperties": false
       },
+      "nullable": true,
       "x-placeholder": true
     },
     "headers": {
@@ -343,6 +340,66 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       "title": "Region",
       "default": "World",
       "nullable": true
+    },
+    "areas": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "required": [
+          "countries",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "countries": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "value": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "bar": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false
@@ -500,6 +557,18 @@ When every place is on one continent, set `region` so the map frames that part o
 ```
 
 `region` frames one part of the world: `Europe` (72°N–34°N, 25°W–45°E — Iceland to the Caspian), `NorthAmerica` (75°N–7°N, 170°W–50°W — Alaska to Panama), `SouthAmerica` (13°N–56°S, 92°W–30°W), `Americas` (both, 75°N–56°S, 170°W–30°W), `Africa` (38°N–36°S, 20°W–55°E), `MiddleEast` (43°N–11°N, 25°E–65°E — Egypt and Turkey to Iran), `Asia` (56°N–11°S, 60°E–150°E — India to Japan and Indonesia) and `Oceania` (0°–48°S, 110°E–180°). `World` (the default) is the whole map. The map does not pan or zoom; `region` is the view.
+
+**Colour countries in** with `areas` — a share of the world by country, such as a fund's holdings, revenue by market or the countries a team covers. Each area is a `label`, the `countries` it covers (ISO codes or English names; a group such as the eurozone is one area with many), an optional `value` and an optional `color`. The map colours each area's land and lists the areas under it, one row each with a colour dot, the label and the value, in the order sent — send the largest first. Without `color` the areas take the card's neutral ramp, brightest first. `pins` is optional when `areas` is sent, and the two can be combined. Set `bar` (0–100) on each area to fill its row's background from the left, the way a table row's bar does — the area's share of the whole (`72.65` for 72.65%), or its size against the largest area (`value / max * 100`) when the values are not shares.
+
+```json
+{
+  "areas": [
+    { "label": "United States", "countries": ["US"], "value": "72.65%", "bar": 72.65 },
+    { "label": "Eurozone", "countries": ["DE", "FR", "NL", "IT", "ES"], "value": "7.84%", "bar": 7.84 },
+    { "label": "Japan", "countries": ["JP"], "value": "5.61%", "bar": 5.61 }
+  ]
+}
+```
 
 
 
@@ -951,6 +1020,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 
 - `map-asia` — **Cloud regions in Asia.** Where a service runs inside one region of the world, with the region in trouble coloured and pulsing.
 - `map-color` — **World map on a coloured card.** Where a team is, on the brand colour so it reads as the headline card.
+- `map-areas` — **Allocation by country.** A share of the whole per country or group of countries — a fund's holdings, revenue by market — coloured in on the map with a list of the shares under it, each row's background filled to its share.
 
 ## Validation
 
@@ -978,4 +1048,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Sending hundreds of pins — past about 50 they cover the map. Group nearby places into one pin per city or region.
 - Pinning a place outside the `region` — a pin outside the region is not drawn. Leave `region` off (the whole world) when the places span continents.
 - Leaving `region` off when every place is on one continent — the whole world is a thin strip on most cards. Set `region` to that continent so the map fills the card.
+- Drawing a share by country as pins — when the question is how much of the whole each country holds, colour them in with `areas` (one area per country or group of countries, with its `value`) so the map and its list read together.
+- Sending a percentage string or a raw count in an area's `bar` — it is a number from 0 to 100, the share of the row it fills. Keep the formatted figure in `value`.
+- Sending a country in more than one area, or more than 8 areas — an area is one colour and one row under the map; group the long tail into one area ("Rest of world") or leave it off.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

@@ -1,7 +1,4 @@
 {
-  "required": [
-    "pins"
-  ],
   "type": "object",
   "properties": {
     "header": {
@@ -123,7 +120,6 @@
     },
     "pins": {
       "maxItems": 50,
-      "minItems": 1,
       "type": "array",
       "items": {
         "required": [
@@ -183,6 +179,7 @@
         },
         "additionalProperties": false
       },
+      "nullable": true,
       "x-placeholder": true
     },
     "headers": {
@@ -328,6 +325,66 @@
       "title": "Region",
       "default": "World",
       "nullable": true
+    },
+    "areas": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "required": [
+          "countries",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "countries": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "value": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          },
+          "bar": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false
