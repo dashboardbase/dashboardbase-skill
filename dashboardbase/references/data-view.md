@@ -6,7 +6,9 @@ Every widget's ⋮ menu has **View data**. It opens a large table — full scree
 
 An endpoint that ignores `view=data` keeps answering with its usual KPI or chart, and dashboardbase shows "this endpoint doesn't support View data yet" instead of the widget. That is how support is detected — so the existing response must stay exactly as it is when `view` is absent.
 
-A **Table** widget already answers with a table, so its View data works the moment it exists: dashboardbase shows the rows it returns and searches and pages them itself.
+A **Table** widget already answers with a table, so for it dashboardbase also calls the endpoint without `view` and compares: when the `data` is the same, the endpoint has ignored `view=data` and View data reports it as unsupported. Its data view must be the fuller list behind the card — no `header`, every matching record, the detail columns the card has no room for — not the card again. A reply with `pagination` is never compared.
+
+A chart's tooltip offers the rows behind one reading too — a separate request (`view=point`) that a View data branch does not answer. See `references/point-details.md`.
 
 ## The request
 
@@ -87,6 +89,6 @@ Then call the endpoint without `view` and validate that response with the widget
 
 | View data shows | Cause |
 |---|---|
-| "doesn't support View data yet" | The response to `view=data` had no `data.rows` array — the handler never branched, or a gateway/cache in front stripped the query string. |
+| "doesn't support View data yet" | The response to `view=data` had no `data.rows` array, or (a Table widget) its `data` matched the widget's own — the handler never branched, or a gateway/cache in front stripped the query string. |
 | An error | The endpoint failed or the table did not validate. Owners see the status and body under Details. |
 | The same page every time | The endpoint (or a CDN) ignores `page` — check it is read and part of any cache key. |
