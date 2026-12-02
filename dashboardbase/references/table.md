@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Render rows of structured data with optional column labels — ideal for top-N lists, ranked items, status grids, recent activity. A ranked list can carry a quiet bar behind each row (`bar` on one cell, 0–100) so every row reads against the top one, any cell can draw a sparkline of its recent readings (`trend`), any cell can draw an inline progress bar with its percentage (`progress`, as many per row as there are columns for it), a cell without a picture can lead with a square `icon` tile instead: a bundled icon, a country flag or a person's initials, any cell can carry a muted second line (`subtitle`) under its text — an email under a name, a price under a product — and a row can end in a ⋮ menu of its own links (`actions` on one cell, the same shape as the widget's).
+Render rows of structured data with optional column labels — ideal for top-N lists, ranked items, status grids, recent activity. A ranked list can carry a quiet bar behind each row (`bar` on one cell, 0–100) so every row reads against the top one, any cell can draw a sparkline of its recent readings (`trend`), any cell can draw an inline progress bar with its percentage (`progress`, as many per row as there are columns for it), a cell without a picture can lead with a square `icon` tile instead: a bundled icon, a country flag or a person's initials, either picture can be cropped round (`imageShape: "Circle"`) and carry a small round flag, icon or initials pinned to its corner (`imageBadge`) — a fund's logo with the market it trades on, any cell can carry a muted second line (`subtitle`) under its text — an email under a name, a price under a product — and a row can end in a ⋮ menu of its own links (`actions` on one cell, the same shape as the widget's).
 
 In a setup file, this widget's `type` is `table` (see `references/setup-files.md`).
 
@@ -561,6 +561,101 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
               "additionalProperties": false,
               "nullable": true,
               "x-placeholder": true
+            },
+            "imageShape": {
+              "enum": [
+                "Square",
+                "Circle"
+              ],
+              "type": "string",
+              "default": "Square",
+              "nullable": true
+            },
+            "imageBadge": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "enum": [
+                    "Analytics",
+                    "Bag",
+                    "BarChart",
+                    "Briefcase",
+                    "Bug",
+                    "Calendar",
+                    "Card",
+                    "Cart",
+                    "Cash",
+                    "Chat",
+                    "CheckCircle",
+                    "Cloud",
+                    "Code",
+                    "Cube",
+                    "Desktop",
+                    "Download",
+                    "Eye",
+                    "Flash",
+                    "Gift",
+                    "Globe",
+                    "Heart",
+                    "Home",
+                    "Location",
+                    "Mail",
+                    "Megaphone",
+                    "Notifications",
+                    "People",
+                    "Person",
+                    "PersonAdd",
+                    "Phone",
+                    "PieChart",
+                    "Pulse",
+                    "Receipt",
+                    "Rocket",
+                    "Server",
+                    "Shield",
+                    "Speedometer",
+                    "Star",
+                    "Ticket",
+                    "Time",
+                    "TrendingDown",
+                    "TrendingUp",
+                    "Trophy",
+                    "Wallet",
+                    "Warning"
+                  ],
+                  "type": "string",
+                  "nullable": true
+                },
+                "country": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "initials": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "color": {
+                  "enum": [
+                    "Success",
+                    "Warning",
+                    "Danger",
+                    "Blue",
+                    "Green",
+                    "Red",
+                    "Yellow",
+                    "Orange",
+                    "Light",
+                    "Dark",
+                    "Gray",
+                    "Gray1",
+                    "Gray3",
+                    "Gray4"
+                  ],
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "additionalProperties": false,
+              "nullable": true
             }
           },
           "additionalProperties": false
@@ -2239,6 +2334,8 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `table-progress` — **Progress bars in cells.** Rows that each track progress toward something — projects against their fee, tasks against their estimate, goals per team — with one or more bars per row and a colour for the rows that need attention.
 - `table-initials` — **People without photos (initials).** A ranked list of people — reviewers, sales reps, contractors — where there is no photo to show: each row leads with a tile of the person's initials.
 - `table-countries` — **Breakdown by country (flags).** A list keyed by country — revenue, users or orders per market — where a flag beside each name makes the list scannable.
+- `table-round-logos` — **Round logos with a flag badge.** A list of funds, stocks, apps or accounts that each have a logo — crop it round with `imageShape: "Circle"` and pin the market, country or platform to its corner with `imageBadge`; a sparkline and a coloured change sit on the right.
+- `table-round-logos-list` — **Logo list with a flag badge.** A short related-items list — similar funds, competitors, top apps — where each row is a round logo with a flag in its corner, a name and one figure.
 
 ## Validation
 
@@ -2263,6 +2360,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Column widths in `columns` must sum to ~100 (they're treated as percentages).
 - Putting a URL in `text` instead of `link` — set `link` for clickable cells; `text` is the visible label.
 - Using `imageUrl` for inline icons — it renders as an image; for badges use `badge`, and for an icon, a country flag or a person's initials in the picture's place use `icon` (`{ "name": "People" }`, `{ "country": "DK" }` or `{ "initials": "NA" }`).
+- Faking a round logo with a pre-cropped image, or putting the flag in its own column — send the square logo with `imageShape: "Circle"` and the flag as `imageBadge: { "country": "DE" }`. `imageBadge` is an icon tile (`name`, `country` or `initials`), not a text `badge`, and needs an `imageUrl` or `icon` to sit on.
 - Setting more than one of `icon.name`, `icon.country` and `icon.initials` — a tile draws one thing. `name` is one of the title icons, `country` a two-letter ISO code, `initials` at most 3 characters.
 - Squeezing two facts into one cell's `text` (`"Toby Belhome · toby.belhome@example.com"`) — put the second in `subtitle`, drawn as a muted line under the text.
 - Colouring a status column with Solid badges — for a calm status pill set `badge.fill: "Dot"`: a hairline pill with a coloured dot (`color`) and neutral text, the way `Paid`, `Processing` and `Failed` read in a payments table.
